@@ -1,0 +1,7 @@
+.DS_Store
+.vercel
+node_modules/
+# Locally installed Claude Code skills (third-party, not part of this project)
+.claude/
+skills-lock.json
+.env*

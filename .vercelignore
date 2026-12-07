@@ -1,0 +1,5 @@
+.claude
+.git
+.env*
+.vercel
+skills-lock.json

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn Bulk Actions — independent browser extension</title>
+  <meta name="description" content="An independent browser extension that accepts or ignores LinkedIn invitations in bulk, skips requests with a note, and keeps all data in your browser. Not affiliated with LinkedIn.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icon48.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon128.png">
+  <link rel="apple-touch-icon" href="/assets/icon128.png">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/assets/icon48.png" alt="" width="32" height="32">
+        <span>LinkedIn Bulk Actions</span>
+        <span class="tag">Unofficial</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/linkedin-policy">LinkedIn policy</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="https://github.com/Manish-Sharma09/linkedin-bulk-accept">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Browser extension for Chrome, Brave and Edge</p>
+          <h1 id="hero-title">Clear your invitation backlog in one pass.</h1>
+          <p class="lede">Accept or ignore pending LinkedIn invitations in bulk, skip the ones that came with a personal note, and let the list load the next batch on its own. It runs entirely in your browser. No account, no server, no tracking.</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/Manish-Sharma09/linkedin-bulk-accept/archive/refs/heads/main.zip">Download from GitHub</a>
+            <a class="text-link" href="#install">See how to install</a>
+          </div>
+          <div class="notice-inline" role="note">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8 19 17.5H1L10 1.8Z" fill="#f5b400" stroke="#5c3c00" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 7.2v5" stroke="#3a2600" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.7" r="1.05" fill="#3a2600"/></svg>
+            <p><strong>Read this first.</strong> LinkedIn does not permit browser extensions that automate activity on its website. Using this one breaches LinkedIn’s User Agreement and can get your account restricted. <a href="/linkedin-policy">What LinkedIn’s rules say</a></p>
+          </div>
+        </div>
+
+        <div class="panel" role="img" aria-label="Preview of the extension’s panel on a LinkedIn invitations page. Action: Accept requests. 0 accepted, 0 skipped. Speed: Turbo. Max per run: 500. Skip requests with a note is on. Start button.">
+          <div class="panel-head" aria-hidden="true"><span>LinkedIn Bulk Actions</span><span>–</span></div>
+          <div class="panel-body" aria-hidden="true">
+            <div class="panel-row"><span>Action</span><span class="val">Accept requests</span></div>
+            <div class="panel-stats">
+              <div class="panel-stat"><b>0</b>accepted</div>
+              <div class="panel-stat"><b>0</b>skipped</div>
+            </div>
+            <div class="panel-row"><span>Speed</span><span class="val">Turbo — bulk burst</span></div>
+            <div class="panel-row"><span>Max per run</span><span class="val">500</span></div>
+            <div class="panel-row"><span>Skip requests with a note</span><span class="panel-check"></span></div>
+            <div class="panel-row"><span>Highlight skipped</span><span class="panel-check"></span></div>
+            <div class="panel-go">Start — Accept requests</div>
+            <div class="panel-status">Ready.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="what-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="what-title">Three actions, one panel</h2>
+          <p>A small panel appears in the bottom-right corner of My Network and People search pages. Pick an action, press Start, and stop at any time.</p>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <h3>Accept requests</h3>
+            <span class="where">My Network › Invitations</span>
+            <p>Accepts every pending invitation. Invitations that include a note are skipped and outlined, so you can read and answer them yourself.</p>
+          </li>
+          <li>
+            <h3>Ignore requests</h3>
+            <span class="where">My Network › Invitations</span>
+            <p>Ignores pending invitations, again leaving the ones with a note alone. Asks you to confirm before it starts.</p>
+          </li>
+          <li>
+            <h3>Send connection requests</h3>
+            <span class="where">My Network or a People search</span>
+            <p>Clicks Connect and chooses “Send without a note”. Capped at a slower pace, 25 per run by default, and stops when LinkedIn shows its weekly limit.</p>
+          </li>
+        </ul>
+        <dl class="settings">
+          <div><dt>Speed</dt><dd>Turbo, Fast, or Safe (2–4 seconds between actions). Sending requests never runs faster than Fast.</dd></div>
+          <div><dt>Max per run</dt><dd>A separate ceiling for each action, so one run never does more than you meant it to.</dd></div>
+          <div><dt>Saved in your browser</dt><dd>Your choices are kept in the browser’s local extension storage and nowhere else.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="caution">
+          <h2 id="rules-title">
+            <svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8 19 17.5H1L10 1.8Z" fill="#f5b400" stroke="#5c3c00" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 7.2v5" stroke="#3a2600" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.7" r="1.05" fill="#3a2600"/></svg>
+            Before you use it
+          </h2>
+          <blockquote>
+            <p>“…we don’t permit the use of any third party software, including “crawlers”, bots, browser plug-ins, or browser extensions that scrape, modify the appearance of, or automate activity on LinkedIn’s website.”</p>
+            <cite>LinkedIn Help, “Prohibited software and extensions”</cite>
+          </blockquote>
+          <ul>
+            <li>This extension automates clicks on LinkedIn and adds a panel to its pages. That falls under what LinkedIn’s User Agreement, Section 8.2, does not allow.</li>
+            <li>LinkedIn says members who use such tools “risk having their accounts restricted or shut down.” You accept that risk if you use it.</li>
+            <li>Slower speeds and small batches reduce the pace. They do not make automation permitted.</li>
+            <li>This project is independent. It is not affiliated with, endorsed by, or sponsored by LinkedIn.</li>
+          </ul>
+          <a class="text-link" href="/linkedin-policy">Read the full LinkedIn policy notice</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="privacy-title">Your data stays in your browser</h2>
+          <p>The extension has one permission, local storage, and makes no network requests of its own.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>No account</dt><dd>Nothing to sign up for, nothing to log in to.</dd></div>
+          <div><dt>No server</dt><dd>There is no backend. Page content is read in memory to find buttons, then discarded.</dd></div>
+          <div><dt>No tracking</dt><dd>No analytics, ads, cookies, or third-party scripts, in the extension or on this site.</dd></div>
+          <div><dt>Open source</dt><dd>Every line is on GitHub, so you can check these claims yourself.</dd></div>
+        </dl>
+        <p class="after"><a class="text-link" href="/privacy">Read the privacy policy</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="install-title">Install it</h2>
+          <p>The extension is not listed in the Chrome Web Store. Load it from the source instead.</p>
+        </div>
+        <ol class="steps">
+          <li><a href="https://github.com/Manish-Sharma09/linkedin-bulk-accept/archive/refs/heads/main.zip">Download the ZIP from GitHub</a> and unzip it.</li>
+          <li>Open <code>chrome://extensions</code> (in Brave, <code>brave://extensions</code>; in Edge, <code>edge://extensions</code>) and turn on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+          <li>Open your invitations page on LinkedIn. The panel appears in the bottom-right corner. To update later, click the reload button on the extension’s card, then refresh the LinkedIn tab.</li>
+        </ol>
+        <p class="muted">By installing or using the extension you agree to the <a href="/terms">Terms of Use</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>LinkedIn Bulk Actions is an independent open-source project. It is not affiliated with, endorsed by, or sponsored by LinkedIn Corporation. LinkedIn is a registered trademark of LinkedIn Corporation, used here only to describe what the extension works with.</p>
+      <ul>
+        <li><a href="/linkedin-policy">LinkedIn policy notice</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+        <li><a href="/terms">Terms of use</a></li>
+        <li><a href="https://github.com/Manish-Sharma09/linkedin-bulk-accept/issues">Contact and support</a></li>
+      </ul>
+      <p>© 2026 LinkedIn Bulk Actions contributors.</p>
+    </div>
+  </footer>
+</body>
+</html>
