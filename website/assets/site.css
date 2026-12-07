@@ -143,9 +143,9 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; background: var(--surfa
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 50px; padding: 0 24px; border-radius: 999px;
+  min-height: 50px; padding: 10px 24px; border-radius: 999px;
   background: var(--btn); color: var(--on-btn); border: 1px solid transparent;
-  font-weight: 600; font-size: 1.0625rem; text-decoration: none;
+  font-weight: 600; font-size: 1.0625rem; line-height: 1.25; text-align: center; text-decoration: none;
   box-shadow: 0 8px 24px -10px var(--btn);
 }
 .button:hover { background: var(--btn-hover); text-decoration: none; }
@@ -170,6 +170,7 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; background: var(--surfa
 }
 .pill .bolt { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff4cc; }
 @media (prefers-color-scheme: dark) { .pill .bolt { background: #3a2e0b; } }
+.pill .nw { white-space: nowrap; } /* if it wraps, the browser list moves down whole */
 .hero h1 {
   max-width: 15ch; margin: 0 auto 22px;
   font-size: clamp(2.6rem, 7.2vw, 5rem); font-weight: 750; line-height: 1.02; letter-spacing: -0.04em;
@@ -214,7 +215,7 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; background: var(--surfa
 .head { max-width: 42rem; margin: 0 auto clamp(36px, 5vw, 56px); text-align: center; }
 .kicker { margin: 0 0 12px; color: var(--accent); font-size: 0.9375rem; font-weight: 600; }
 .head h2 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 750; letter-spacing: -0.035em; margin-bottom: 14px; }
-.head p { color: var(--text-2); font-size: 1.125rem; margin: 0; }
+.head p:not(.kicker) { color: var(--text-2); font-size: 1.125rem; margin: 0; }
 
 /* steps: a real sequence, so it is numbered */
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
@@ -260,7 +261,7 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; background: var(--surfa
 .split.flip { grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr); }
 .split.flip > figure { order: -1; }
 .split h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 750; letter-spacing: -0.03em; margin-bottom: 14px; }
-.split p { color: var(--text-2); }
+.split p:not(.kicker) { color: var(--text-2); }
 .split .window { box-shadow: var(--shadow-lg); }
 
 /* features */
@@ -330,7 +331,8 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; background: var(--surfa
 .faq details > div { padding: 0 4px 22px; color: var(--text-2); max-width: 46rem; }
 .faq details > div p:last-child { margin: 0; }
 
-/* closing band */
+/* closing band: same background as the FAQ above, so no second top padding */
+.section.closing { padding-top: 0; }
 .band {
   position: relative; overflow: hidden; padding: clamp(40px, 7vw, 72px) clamp(24px, 5vw, 56px);
   border-radius: 28px; text-align: center; color: #fff;
@@ -425,6 +427,12 @@ th { font-weight: 600; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-grid > div:first-child { grid-column: auto; }
   .hero .actions .button { width: 100%; }
+  .caution .button { width: 100%; padding-inline: 18px; }
+}
+@media (max-width: 420px) {
+  /* Two clean lines instead of an orphaned "Edge" */
+  .pill .sep { display: none; }
+  .pill .nw { display: block; }
 }
 
 @media print {
