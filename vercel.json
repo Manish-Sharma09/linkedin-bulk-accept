@@ -6,6 +6,14 @@
   "outputDirectory": "website",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/privacy", "destination": "/#privacy-policy", "permanent": false },
+    { "source": "/privacy.html", "destination": "/#privacy-policy", "permanent": false },
+    { "source": "/terms", "destination": "/#terms", "permanent": false },
+    { "source": "/terms.html", "destination": "/#terms", "permanent": false },
+    { "source": "/linkedin-policy", "destination": "/#linkedin-policy", "permanent": false },
+    { "source": "/linkedin-policy.html", "destination": "/#linkedin-policy", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

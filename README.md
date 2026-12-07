@@ -2,7 +2,7 @@
 
 Accept, ignore, or send LinkedIn connection requests in bulk. When the loaded items are done, it scrolls, clicks "Load more", or goes to the next page by itself.
 
-**Website:** https://bulk-actions-extension.vercel.app · [Privacy Policy](https://bulk-actions-extension.vercel.app/privacy) · [Terms of Use](https://bulk-actions-extension.vercel.app/terms) · [LinkedIn Policy Notice](https://bulk-actions-extension.vercel.app/linkedin-policy)
+**Website:** https://bulk-actions-extension.vercel.app · [Privacy Policy](https://bulk-actions-extension.vercel.app/#privacy-policy) · [Terms of Use](https://bulk-actions-extension.vercel.app/#terms) · [LinkedIn Policy Notice](https://bulk-actions-extension.vercel.app/#linkedin-policy)
 
 > [!WARNING]
 > LinkedIn does not permit browser extensions that automate activity on its website ([User Agreement §8.2](https://www.linkedin.com/legal/user-agreement), [Prohibited software and extensions](https://www.linkedin.com/help/linkedin/answer/a1341387)). Using this extension breaches LinkedIn's User Agreement and can get your account restricted or shut down. Use it at your own risk. This is an independent project, not affiliated with, endorsed by, or sponsored by LinkedIn.
@@ -30,10 +30,10 @@ Accept, ignore, or send LinkedIn connection requests in bulk. When the loaded it
 - **Auto-click "Send without a note"**: on by default. Closes LinkedIn's "Add a note to your invitation?" pop-up as soon as it appears, during a bulk run and when you click Connect yourself (profiles, search, My Network).
 
 ## Privacy
-The extension has one permission (`storage`), runs only on `https://www.linkedin.com/*`, makes no network requests of its own, and has no analytics. Settings stay in your browser's local extension storage. Full details: [Privacy Policy](https://bulk-actions-extension.vercel.app/privacy).
+The extension has one permission (`storage`), runs only on `https://www.linkedin.com/*`, makes no network requests of its own, and has no analytics. Settings stay in your browser's local extension storage. Full details: [Privacy Policy](https://bulk-actions-extension.vercel.app/#privacy-policy).
 
 ## Website
-The `website/` folder is the static site (home, privacy, terms, LinkedIn policy notice). It is deployed to Vercel using `vercel.json` at the repo root, which serves `website/` with clean URLs and security headers. No build step.
+The `website/` folder is the static site: one page with Features, PRO, Pricing and FAQ, and the full Privacy Policy, Terms of Use and LinkedIn Policy Notice at the bottom. The old `/privacy`, `/terms` and `/linkedin-policy` addresses redirect to those sections. It is deployed to Vercel using `vercel.json` at the repo root, which serves `website/` with clean URLs and security headers. No build step.
 
 ## Notes
 - LinkedIn limits how many invitations you can send each week and doesn't publish the exact number. Going over the limit, or sending invites very fast, can get your account restricted.
